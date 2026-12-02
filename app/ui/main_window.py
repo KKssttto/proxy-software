@@ -467,7 +467,7 @@ class MainWindow(QMainWindow):
         self.tray.setToolTip(APP_TITLE)
         menu = QMenu()
         act_show = QAction("显示窗口", self)
-        act_show.triggered.connect(self._show_normal)
+        act_show.triggered.connect(self.activate_window)
         act_all = QAction("全部启动", self)
         act_all.triggered.connect(self.launch_all)
         act_stop = QAction("全部停止", self)
@@ -486,9 +486,9 @@ class MainWindow(QMainWindow):
 
     def _on_tray_activated(self, reason) -> None:
         if reason == QSystemTrayIcon.ActivationReason.DoubleClick:
-            self._show_normal()
+            self.activate_window()
 
-    def _show_normal(self) -> None:
+    def activate_window(self) -> None:
         self.showNormal()
         self.raise_()
         self.activateWindow()
@@ -499,20 +499,34 @@ class MainWindow(QMainWindow):
         QApplication.quit()
 
     def closeEvent(self, ev) -> None:  # noqa: N802
+        """点 X 的行为：勾了「关闭到托盘」就隐藏，否则真正退出。
+
+        注意 setQuitOnLastWindowClosed(False) 是托盘模式必须的，
+        所以退出时必须显式调用 QApplication.quit()，否则窗口没了进程还在。
+        """
         can_tray = QSystemTrayIcon.isSystemTrayAvailable()
-        if self.config.settings.close_to_tray and can_tray and not self._tray_hint_shown:
-            self._tray_hint_shown = True
+        if self.config.settings.close_to_tray and can_tray:
             self.hide()
-            self.tray.showMessage(
-                APP_TITLE,
-                "已最小化到托盘，双击图标可重新打开。",
-                QSystemTrayIcon.MessageIcon.Information,
-                2500,
-            )
+            if not self._tray_hint_shown:
+                self._tray_hint_shown = True
+                self.tray.showMessage(
+                    APP_TITLE,
+                    "已最小化到托盘，双击图标可重新打开。\n"
+                    "想直接退出：设置 → 取消勾选「关闭窗口时最小化到托盘」。",
+                    QSystemTrayIcon.MessageIcon.Information,
+                    3000,
+                )
             ev.ignore()
             return
+
+        # 真正退出
         self._save()
+        self._theme_timer.stop()
+        self.timer.stop()
+        self.tray.hide()
+        self.tray.setVisible(False)
         ev.accept()
+        QApplication.quit()
 
 
 def _escape(text: str) -> str:

@@ -16,7 +16,7 @@ Discord      ──► 127.0.0.1:10809
 
 不想自己打包的，直接下载现成的 exe：
 
-> **[⬇ 下载最新版 ProxySoftware.exe](https://github.com/KKssttto/proxy-software/releases)**
+> **[⬇ 下载最新版 ProxySoftware.exe](https://github.com/USER/REPO/releases/latest)**
 
 单文件，免安装，解压即用。首次运行如果弹出「Windows 已保护你的电脑」，点 **更多信息 → 仍要运行** 即可（exe 没有购买代码签名证书）。
 
@@ -59,6 +59,8 @@ python main.py
 ## 界面说明
 
 顶部：`全部启动` / `全部停止` / `＋ 添加应用` / `设置` / `日志` / `☀ 主题`
+
+关闭行为：默认点 × 会隐藏到托盘继续后台运行，可在 `设置` 里取消勾选，取消后点 × 直接退出程序。程序是单实例的——重复打开只会把已有窗口唤到前面，不会在托盘里堆出一排图标。
 
 每张卡片：
 

@@ -375,9 +375,13 @@ class SettingsDialog(QDialog):
         self.kill_box.setChecked(self.settings.kill_before_start)
         root.addWidget(self.kill_box)
 
-        self.tray_box = QCheckBox("关闭窗口时最小化到托盘，不退出")
+        self.tray_box = QCheckBox("关闭窗口时最小化到托盘（不退出程序）")
         self.tray_box.setChecked(self.settings.close_to_tray)
         root.addWidget(self.tray_box)
+        tray_tip = QLabel("取消勾选后，点窗口右上角的 × 会直接退出程序，不再残留托盘图标。")
+        tray_tip.setObjectName("Hint")
+        tray_tip.setWordWrap(True)
+        root.addWidget(tray_tip)
 
         self.sysproxy_box = QCheckBox("启动软件时，同时把 Windows 系统代理指向默认端口")
         self.sysproxy_box.setChecked(self.settings.set_system_proxy)

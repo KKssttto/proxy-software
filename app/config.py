@@ -101,8 +101,7 @@ class Settings:
     default_scheme: str = "http"
     no_proxy: str = DEFAULT_NO_PROXY
     kill_before_start: bool = True     # 启动前结束同名旧进程（否则环境变量不生效）
-    minimize_to_tray: bool = True
-    close_to_tray: bool = True
+    close_to_tray: bool = True         # 点 X 时隐藏到托盘而不是退出
     set_system_proxy: bool = False     # 启动时顺带把 Windows 系统代理指向默认端口
     poll_interval_ms: int = 2000
     theme: str = "dark"                # dark / light / system
