@@ -16,7 +16,7 @@ Discord      ──► 127.0.0.1:10809
 
 不想自己打包的，直接下载现成的 exe：
 
-> **[⬇ 下载最新版 ProxySoftware.exe](https://github.com/USER/REPO/releases/latest)**
+> **[⬇ 下载最新版 ProxySoftware.exe](https://github.com/KKsttto/proxy-software/releases/latest)**
 
 单文件，免安装，解压即用。首次运行如果弹出「Windows 已保护你的电脑」，点 **更多信息 → 仍要运行** 即可（exe 没有购买代码签名证书）。
 
